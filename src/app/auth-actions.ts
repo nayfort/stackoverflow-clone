@@ -1,6 +1,6 @@
 'use server';
 
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { getStore } from '@/lib/db';
@@ -10,6 +10,7 @@ import { startSession, endSession } from '@/lib/session';
 import { AppError, type ActionState } from '@/lib/types';
 
 async function authenticate(form: FormData, registration: boolean): Promise<ActionState> {
+  if (process.env.PORTFOLIO_DEMO === 'true') redirect('/login');
   try {
     const store = getStore();
     store.consumeLimit('authentication', 'global', 100);
@@ -48,5 +49,15 @@ export async function login(_state: ActionState, form: FormData) {
 export async function logout() {
   await endSession();
   revalidatePath('/', 'layout');
+  redirect('/');
+}
+
+export async function joinDemo() {
+  if (process.env.PORTFOLIO_DEMO !== 'true') redirect('/');
+  const store = getStore();
+  store.consumeLimit('demo', 'guest', 100);
+  const key = randomUUID();
+  const user = store.createUser('Guest_' + key.slice(0, 10), key + '@example.invalid', 'disabled');
+  await startSession(user.id);
   redirect('/');
 }

@@ -35,7 +35,16 @@ export default async function RootLayout({
         <PreferencesProvider initialLocale={locale} initialTheme={theme}>
           <SiteHeader user={user} />
 
-          <main className="site-main">{children}</main>
+          <main className="site-main">
+            {process.env.PORTFOLIO_DEMO === 'true' && (
+              <aside style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.88rem' }}>
+                {locale === 'uk'
+                  ? 'Демо · Дописи публічні й тимчасові. Не додавайте особисті дані.'
+                  : 'Demo · Posts are public and temporary. Please leave out personal information.'}
+              </aside>
+            )}
+            {children}
+          </main>
 
           <SiteFooter year={currentYear} />
         </PreferencesProvider>

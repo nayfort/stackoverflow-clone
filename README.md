@@ -1,5 +1,7 @@
 # Stack Overflow Clone
 
+[Try the live guest demo](https://nayfort-answers.vercel.app/) · Demo posts are public and reset when the instance recycles.
+
 A bilingual developer Q&A application built with Next.js App Router, React, TypeScript, and SQLite. It supports real accounts, persistent questions and answers, voting, and accepted answers. The interface includes light/dark themes and English/Ukrainian localization.
 
 This is an independent learning project, not affiliated with Stack Overflow.
@@ -96,3 +98,5 @@ public/icon.png              Site icon
 ```
 
 Tailwind CSS 4 uses `src/app/globals.css` and `@tailwindcss/postcss`; no legacy Tailwind JavaScript configuration is needed. Commit `package.json` and `package-lock.json` together. `.gitignore` excludes dependencies, build output, local environment files, runtime data, and logs. Sanitized `.env.example` files can be committed.
+
+Set `PORTFOLIO_DEMO=true` only for the temporary guest sandbox. It disables password registration and login, seeds example discussions and uses instance-local SQLite in /tmp. For real accounts leave it unset and provide persistent storage.

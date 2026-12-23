@@ -193,3 +193,21 @@ test('rate limiting blocks excess operations', () => {
     store.close();
   }
 });
+
+import { seedDemo } from '../src/lib/demo';
+test('demo topics include accepted answers and seeding is idempotent', () => {
+  const store = new Store(':memory:');
+  try {
+    seedDemo(store);
+    seedDemo(store);
+    assert.deepEqual(
+      store.db.prepare('SELECT count(*) AS n FROM posts WHERE parent_id IS NULL').get(),
+      { n: 4 },
+    );
+    assert.deepEqual(store.db.prepare('SELECT count(*) AS n FROM posts WHERE accepted=1').get(), {
+      n: 3,
+    });
+  } finally {
+    store.close();
+  }
+});
